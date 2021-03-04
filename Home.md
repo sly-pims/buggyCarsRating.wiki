@@ -10,7 +10,7 @@ The second step would be to increase the coverage of the area that can be automa
 Finally once the framework is ready and the application is adequately cover with shallow and wide tests, the tests can be improve to cover the application deeper.
 
 
-##**Testing types & tools**
+## **Testing types & tools**
 ### Testing types
 Multiple type of testing will need to be taken in consideration when doing the automation.
 The main focus should be the functional and usability testing. The application should be usable by any users that access it, otherwise the application serves no purpose and the investment, time and money, was lost.  Users should be able to quickly understand how to use the application and actually be able to use it, such as registering or login in.
