@@ -1,35 +1,40 @@
-**Testing Approach**
+# **Testing Approach**
 
-Important: some of the steps have not been implemented in this repository as this is an imaginary task
+Note: the testing approach depicted below is to reflect the overall idea. Not all section have been implemented due the the nature of the exercise.
 
-**Overarching strategy**
-To minimise time waste and maximise testing efficiency, widely used test scenarios and areas with big risks, excluding 'free range' exploratory testing, should be automated. Determining areas of automation are up to the professional judgment of the team. Testing should be done shallow and wide initially, and then expanded in depth once the first set of issues has been resolved. Preference should be given to unit tests over UI automation.
+## **Main testing strategy**
+The testing of this application should be done in steps. 
+> The first step would be to ensure the main workflows are covered with unit tests (developer) and
+UI automation tests (QA). The objective of the first step would be to cover those workflow with shallow and wide coverage.
+> The second step would be to increase the coverage of the area that can be automated and cover as much as possible of the application with the automation.
+> Finally once the framework is ready and the application is adequately cover with shallow and wide tests, the tests can be improve to cover the application deeper.
 
-**Types of testing & tooling**
-Functional & usability testing
-Both functional and usability aspects are important; working feature comes first, but it must be usable and not confusing for the users. After a single manual run the scenario should be automated.
 
-The tool of choice for automation is Cypress. Tests are located in the same repository (just pretend that Buggy Cars' code is also here), and are run as part of the CI checks (through Github Actions) on every push. Also, (just pretend) main branch is protected and pull requests require all CI checks to pass.
+## # **Testing types & tools**
+### Testing types
+Multiple type of testing will need to be taken in consideration when doing the automation.
+> The main focus should be the functional and usability testing. The application should be usable by any users that access it, otherwise the application serves no purpose and the investment, time and money, was lost.  Users should be able to quickly understand how to use the application and actually be able to use it, such as registering or login in.
+> Another area of focus should be the non-functional testing of the application. Load, performance and security testing. The user  should not see any, or as little as possible, change in the application response regardless of the number of users using it simultaneously. Users should also be confident that the application is secure to the standard expected for web application. It should not be easy for a malicious user to get into the account of any user or to access the data stored in the application. Security testing is increasingly important due to an increased trend in hacking over the globe.
 
-Load, performance, security testing
-No load or performance testing to be done at the moment, subject to review. Security testing should start with OWASP Top 10, and then fall into the company-wide regular audit and testing policies.
+> Many tools are available to create UI automation tests for all sorts of application. Cypress was chosen due to the easiness of use and the relative simplicity to set up the tests. Cypress is widely used for UI automation for web application and has great documentation as well as community support. It also easily integrates in pipelines for better CI/CD. 
+> The code base would be stored in any git like repository. Here Github was chose because it is free to use and widely used, but Gitlab or AzureDevOps could also have been used.
 
-**Testing levels**
-Initial review (shallow and wide)
-The goal is to cover most of the ground quickly, without having in depth coverage of scenario variations, all negative cases, edge cases etc. to save time and provide quick feedback to the rest of the development team.
 
-**In-depth testing**
-While the issues identified during the first round of testing (initial review) are being resolved (and after that), the scenarios should be expanded to cover specifics and provide depth. This is also a moment to split the tests into multiple spec files so that CI checks can be run in parallel (since Cypress does parallelisation on a per-file/per-spec basis, rather than per-scenario).
+## **Testing levels**
+### Shallow and Wide
+> The shallow and wide level of testing, or initial review, main goal is to cover most of the application in a quick fashion. This will contain only positive path test cases and will allow to start a rapid feedback loop to the development team.
 
-**Roles and responsibilities**
-QA are responsible for testing, triage, documenting the findings, raising issues, and retesting the changes. Developers are responsible for resolving the issues and identifying impacted areas.
+### Detailed testing
+> From the shallow and wide testing, issues were found and are being addressed accordingly (depending of the impact and priority). This is giving feedback only on the positive path cases. It is now required to ensure the negative path test cases are also covered to make sure the application is robust and would not break or get in a bad state due to an unforeseen workflow.
 
-**Testing process**
-This process roughly describes the workflow for development and testing processes:
 
-The issue is discussed within the team.
-Developers start implementing code, and QA start refactoring existing specs in anticipation of the changes, and writing boilerplate for the new tests.
-As the issue is being implemented, the tests are expanded.
-In case of another issue (bug) being found, the test is added for such failing scenario, and an issue is submitted, labelled as bug. It should contain reproduction steps, reasonable expected outcome, and the actual outcome. Automated test should be failing.
-Once the changes are implemented, QA retest the addressed issues and continue testing the main one.
-Once all reasonable scenarios have been covered, and there are no outstanding issues, the PR is merged into main.
+### Roles and responsibilities
+> The QA team will be responsible for the testing of the application. The team will also have  the responsibility to document any findings as well as to create issues in the issue tracking system of choice. And the team will be responsible for the test of the issues being fixed to ensure the fix works and does not bring regression to the application. The team will have a say in the triage and prioritization of the issues but the final say belongs with the product owner.
+> The development team will be responsible for the development of the application, writing the unit tests and addressing issues found by the QA team.
+
+### High level testing procedure
+> An issue is discover by a member of the team and raised in the tracking system.
+> The issue is selected to be addressed and the developers start the implementation of the fix, as well as unit test. In the mean time the testers are refactoring the tests to match the changes discussed and also create new tests to cover the changes.
+> The testers test the fix for the issue, raise any defect found, if any, and the developers address the defects and include unit test. Again the tester write new tests to cover the defect.
+> Once the work is completed, the pull request is approved and merge in master. From the CI/CD pipeline, the automation suite is run on the merge to ensure everything still works. 
+> When merged, the changes is deployed to a copy of the production environment where smoke testing is done. If no issues are found, the change is deployed to the production environment.
